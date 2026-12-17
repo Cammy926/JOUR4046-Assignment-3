@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore three interactive charts and four country stories based on the World Happiness Report 2026.">
+  <meta name="theme-color" content="#123b31">
+  <title>JOUR4046 Assignment 3 | The Shape of Happiness</title>
+  <link rel="stylesheet" href="story.css">
+  <script src="assets/data.js" defer></script>
+  <script src="story.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#intro">Skip to story</a>
+  <header class="masthead">
+    <div class="shell header-inner">
+      <a class="brand" href="#intro" aria-label="The Shape of Happiness, start of story"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>The Shape of Happiness</a>
+      <span class="mast-source">World Happiness Report 2026 <span>·</span> Data story</span>
+      <a class="header-link" href="#references">Sources <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="intro" aria-labelledby="story-title">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow"><span></span> World Happiness Report 2026</p>
+          <h1 id="story-title">The shape of<br><em>happiness.</em></h1>
+          <p>What does a good life look like across countries? Explore how income, social support and trust relate to the way people rate their lives, and what government choices may have to do with it.</p>
+          <a class="hero-action" href="#economy">Explore the story <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-figure">
+          <div class="hero-chart-head"><span>Life evaluation and GDP contribution</span><span>2023–2025</span></div>
+          <svg id="hero-plot" viewBox="0 0 520 335" role="img" aria-label="Preview scatterplot showing an upward relationship between GDP contribution and life evaluation"></svg>
+          <div class="hero-chart-foot"><span><i></i> Each dot is a country or territory</span><a href="#economy">Explore chart <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+    </section>
+    <div class="intro-band">
+      <div class="shell intro-grid">
+        <div class="intro-metric"><strong>147</strong><span>countries and territories</span></div>
+        <div class="intro-metric"><strong>2015–2025</strong><span>change over a decade</span></div>
+        <div class="intro-metric"><strong>6</strong><span>factors in the report’s model</span></div>
+        <p>Life evaluation is how people rate their lives on a scale from 0 to 10. The workbook’s 2025 score averages responses from 2023 to 2025. <a class="citation" href="#ref-data" aria-label="Source 1">1</a></p>
+      </div>
+    </div>
+    <nav class="chapter-nav" aria-label="Story sections">
+      <div class="shell chapter-links">
+        <a href="#economy" data-chapter="economy"><span>01</span> Income &amp; wellbeing</a>
+        <a href="#change" data-chapter="change"><span>02</span> A decade of change</a>
+        <a href="#profiles" data-chapter="profiles"><span>03</span> Country pairs</a>
+        <a href="#references" data-chapter="references"><span>↗</span> References</a>
+      </div>
+      <div class="progress-track" aria-hidden="true"><div id="reading-progress"></div></div>
+    </nav>
+    <div class="shell story">
+      <section class="chapter" id="economy" aria-labelledby="economy-title">
+        <header class="chapter-heading">
+          <div class="chapter-no" aria-hidden="true">01</div>
+          <div><p class="eyebrow">Income &amp; wellbeing</p><h2 id="economy-title">Does a stronger economy mean a better life?</h2><p class="chapter-lede">GDP contribution and life evaluation generally rise together. Colombia and Botswana have almost the same GDP contribution, yet their life-evaluation scores differ by <strong>2.58 points</strong>.</p></div>
+        </header>
+        <figure class="viz-card" aria-labelledby="scatter-title">
+          <div class="viz-head"><div><span class="figure-index">Figure 1</span><h3 id="scatter-title">GDP contribution and life evaluation</h3></div><button class="original-button" type="button" data-figure="1" aria-haspopup="dialog">Original figure <span aria-hidden="true">↗</span></button></div>
+          <div class="viz-toolbar">
+            <div class="segments" role="group" aria-label="Countries to highlight" id="scatter-controls">
+              <button type="button" data-scatter="all" aria-pressed="true">All countries</button><button type="button" data-scatter="outliers" aria-pressed="false">Venezuela &amp; Afghanistan</button><button type="button" data-scatter="match" aria-pressed="false">Colombia &amp; Botswana</button>
+            </div>
+          </div>
+          <div class="scatter-layout">
+            <div class="plot-column">
+              <svg id="scatter-plot" role="group" aria-label="Interactive scatterplot of all 147 countries and territories"></svg>
+              <div class="scatter-legend" aria-label="Scatterplot legend"><span><i class="size-key" aria-hidden="true"></i> Size: social support</span><span><i class="blue-ramp" aria-hidden="true"></i> Light to dark: more freedom</span><span><i class="dash-key" aria-hidden="true"></i> Median</span></div>
+            </div>
+            <aside class="chart-inspector">
+              <label for="country-picker">Inspect a country</label>
+              <select id="country-picker"></select>
+              <div id="country-detail" aria-live="polite"></div>
+            </aside>
+          </div>
+          <figcaption>Select a point or choose a country to see its values. Bubble size shows social support, and darker blue shows a greater freedom contribution. Close bubbles are nudged apart for readability. The detail panel gives the original values.</figcaption>
+          <noscript><img src="assets/graph-1.png" alt="GDP contribution and life evaluation for 147 countries and territories."></noscript>
+        </figure>
+        <article class="question">
+          <div class="question-label">Q1</div>
+          <div><h3>Why do Venezuela and Afghanistan stand out?</h3>
+          <p><strong>Venezuela</strong> sits at zero on the GDP-contribution axis, yet its life evaluation of <strong>5.76</strong> is close to the country median of 5.94. The zero is the model’s baseline. The report’s appendix lists an unusually low GDP input for Venezuela, and the reason for that exact input could not be verified. The broader economic crisis is well documented: the IMF estimates that output fell by about 75% from 2013 to 2021. Mismanagement and underinvestment weakened the state oil industry, falling oil prices made the crisis worse, and U.S. oil sanctions in 2019 added pressure after the decline began. <a class="citation" href="#ref-appendix" aria-label="Source 2">2</a> <a class="citation" href="#ref-venezuela" aria-label="Source 3">3</a></p>
+          <p><strong>Afghanistan</strong> has the lowest life evaluation at <strong>1.45</strong> and a GDP contribution of 0.92. After taking power in 2021, the Taliban restricted women’s employment and girls’ access to secondary school. Fewer opportunities to earn a living, shrinking international aid and widespread poverty strained households. In a 2023 Gallup survey, just 11% of Afghan women said they were satisfied with their freedom to make life choices. <a class="citation" href="#ref-afghanistan" aria-label="Source 4">4</a> <a class="citation" href="#ref-gallup" aria-label="Source 5">5</a></p></div>
+        </article>
+      </section>
+      <section class="chapter" id="change" aria-labelledby="change-title">
+        <header class="chapter-heading"><div class="chapter-no" aria-hidden="true">02</div><div><p class="eyebrow">A decade of change</p><h2 id="change-title">Where did life improve most?</h2><p class="chapter-lede">Among 142 countries with scores at both endpoints, Serbia gained the most (<strong>+1.514</strong> points) and Afghanistan fell the most (<strong>−1.914</strong> points).</p></div></header>
+        <figure class="viz-card" aria-labelledby="heat-title">
+          <div class="viz-head"><div><span class="figure-index">Figure 2</span><h3 id="heat-title">The largest gains and declines</h3></div><button class="original-button" type="button" data-figure="2" aria-haspopup="dialog">Original figure <span aria-hidden="true">↗</span></button></div>
+          <div class="viz-toolbar heat-tools"><div class="segments" role="group" aria-label="Change direction" id="heat-controls"><button type="button" data-heat="both" aria-pressed="true">All 10</button><button type="button" data-heat="gain" aria-pressed="false">↑ Gains</button><button type="button" data-heat="loss" aria-pressed="false">↓ Declines</button></div><span class="heat-key"><i></i> Gains <i></i> Declines <i></i> Missing</span></div>
+          <div id="heat-scroll" class="heat-scroll" tabindex="0" role="region" aria-label="Life-evaluation heatmap, scroll horizontally for all years"><table id="heat-table"><caption class="sr-only">Life evaluation by country and workbook year, with change from 2015 to 2025</caption></table></div>
+          <div id="trend-detail" class="trend-detail" aria-live="polite"></div>
+          <figcaption>Choose a country or a year cell to inspect its trend. Green rows gained overall, red rows declined, and darker cells show higher scores. The 2015 and 2025 columns are ten years apart. Adjacent three-year averages overlap.</figcaption>
+          <noscript><img src="assets/graph-2.png" alt="Heatmap of the five largest gains and declines from 2015 to 2025."></noscript>
+        </figure>
+        <article class="question"><div class="question-label">Q2</div><div><h3>What changed in Serbia?</h3><p>Serbia changed its labour law to make hiring easier, simplified construction permits and increased public investment from 2018 onward. The World Bank found that investment and labour reforms helped employment rise. Unemployment fell from <strong>18.9% in 2015 to about 9% in 2023–2024</strong>, and wages rose <strong>9.1% after inflation in 2024</strong>. More job opportunities and stronger purchasing power are plausible reasons life ratings improved. The available evidence cannot assign a share of the 1.51-point gain to each policy. <a class="citation" href="#ref-serbia-reforms" aria-label="Source 6">6</a> <a class="citation" href="#ref-serbia-review" aria-label="Source 7">7</a></p></div></article>
+      </section>
+      <section class="chapter" id="profiles" aria-labelledby="profiles-title">
+        <header class="chapter-heading"><div class="chapter-no" aria-hidden="true">03</div><div><p class="eyebrow">Country pairs</p><h2 id="profiles-title">Similar scores, different lives</h2><p class="chapter-lede">Each pair is within <strong>0.10 points</strong> in overall life evaluation. Compare the six model contributions to see where the countries differ.</p></div></header>
+        <div class="profile-views">
+          <figure class="viz-card profile-original" aria-labelledby="profile-figure-title">
+            <div class="viz-head">
+              <div><span class="figure-index">Figure 3</span><h3 id="profile-figure-title">Similar life evaluation, contrasting factor profiles</h3></div>
+              <button class="original-button fullscreen-button" type="button" data-figure="3" aria-haspopup="dialog" aria-controls="original-dialog"><span aria-hidden="true">⛶</span> Full screen</button>
+            </div>
+            <img id="profile-original" src="assets/graph-3.png" width="3200" height="2160" alt="Original Figure 3 showing six factor profiles for Denmark and Costa Rica, Iran and Côte d’Ivoire, and Egypt and Tanzania.">
+          </figure>
+          <figure class="viz-card profile-compare" aria-labelledby="pair-title" aria-describedby="profile-caption">
+            <div class="viz-head"><h3 id="pair-title">Compare six factors side by side</h3></div>
+            <div class="viz-toolbar"><div class="segments" role="group" aria-label="Select a life-evaluation pair" id="pair-controls"><button type="button" data-pair="0" aria-pressed="false">High</button><button type="button" data-pair="1" aria-pressed="true">Medium</button><button type="button" data-pair="2" aria-pressed="false">Low</button></div></div>
+            <div id="pair-content"></div>
+          </figure>
+          <p class="profile-caption" id="profile-caption">All bars use a shared scale from 0 to 2.2 model points. Choose a factor to see the gap. For corruption, a larger contribution corresponds to lower perceived corruption. The report also includes a baseline and a remainder outside these six factors. <a class="citation" href="#ref-methods" aria-label="Source 8">8</a></p>
+        </div>
+        <article class="question"><div class="question-label">Q3</div><div><h3>Why is reported social support higher in Iran?</h3><p>Iran and Côte d’Ivoire both score about <strong>5.15</strong> overall. Iran’s social support contribution is <strong>1.25</strong>, compared with <strong>0.69</strong> in Côte d’Ivoire. In the survey, about 81% of respondents in Iran and 61% in Côte d’Ivoire said they had family or friends they could count on. <a class="citation" href="#ref-appendix" aria-label="Source 2">2</a></p><p>Iran increased payments through its national cash-transfer programme in 2022. Côte d’Ivoire expanded cash assistance and created an insurance scheme for informal workers, but by April 2024 about 457,000 of 6.6 million informal workers had enrolled. That shows where government protection had limited reach. The survey measures personal networks, so the policy evidence cannot explain the exact 0.56-point gap. <a class="citation" href="#ref-iran" aria-label="Source 9">9</a> <a class="citation" href="#ref-ivory" aria-label="Source 10">10</a></p><button class="story-link" type="button" data-jump-pair="1" data-factor="social">Compare social support <span aria-hidden="true">↑</span></button></div></article>
+        <article class="question"><div class="question-label">Q4</div><div><h3>Why does corruption look different in Denmark and Costa Rica?</h3><p>Denmark’s contribution of <strong>0.47</strong> is about <strong>0.35 points</strong> above Costa Rica’s <strong>0.12</strong>. Across the report’s questions about government and business, the average share of answers saying corruption was widespread was about 22% in Denmark and 75% in Costa Rica. Denmark has a specialist unit for complex cases and protections for people who report wrongdoing. <a class="citation" href="#ref-appendix" aria-label="Source 2">2</a> <a class="citation" href="#ref-denmark" aria-label="Source 11">11</a></p><p>In Costa Rica, the 2021 <em>Cochinilla</em> case drew attention to alleged bribes paid to road agency officials for advantages in public tenders. A procurement law took effect in 2022 and required a central online platform for public contracts, making them easier to track. The case illustrates the concerns behind the score, while the survey cannot isolate the impact of one investigation. <a class="citation" href="#ref-cochinilla" aria-label="Source 12">12</a> <a class="citation" href="#ref-procurement" aria-label="Source 13">13</a></p><button class="story-link" type="button" data-jump-pair="0" data-factor="corruption">Compare corruption perceptions <span aria-hidden="true">↑</span></button></div></article>
+      </section>
+      <section class="references" id="references" aria-labelledby="references-title">
+        <div class="references-head"><div><p class="eyebrow">Data &amp; reporting</p><h2 id="references-title">References</h2></div><p>Chart data come from Figure 2.1. The country explanations draw on research, policy reviews and reporting.</p></div>
+        <ol class="reference-list">
+          <li id="ref-data"><a href="https://www.worldhappiness.report/data-sharing/" target="_blank" rel="noopener">Data sharing and Figure 2.1 <span aria-hidden="true">↗</span></a><span>World Happiness Report · 2026</span></li>
+          <li id="ref-appendix"><a href="https://files.worldhappiness.report/WHR26_Statistical_Appendix.pdf" target="_blank" rel="noopener">Chapter 2 statistical appendix <span aria-hidden="true">↗</span></a><span>World Happiness Report · 2026</span></li>
+          <li id="ref-venezuela"><a href="https://www.imf.org/-/media/files/publications/dp/2022/english/rsvcea.pdf" target="_blank" rel="noopener">Regional spillovers from the Venezuelan crisis <span aria-hidden="true">↗</span></a><span>International Monetary Fund · 2022</span></li>
+          <li id="ref-afghanistan"><a href="https://www.undp.org/afghanistan/afghanistan-socioeconomic-review" target="_blank" rel="noopener">Afghanistan Socioeconomic Review <span aria-hidden="true">↗</span></a><span>United Nations Development Programme</span></li>
+          <li id="ref-gallup"><a href="https://news.gallup.com/poll/514232/freedom-fades-suffering-remains-women-afghanistan.aspx" target="_blank" rel="noopener">Freedom fades for women in Afghanistan <span aria-hidden="true">↗</span></a><span>Gallup · 2023</span></li>
+          <li id="ref-serbia-reforms"><a href="https://documents1.worldbank.org/curated/en/256751477620164416/pdf/PD-SRB-SOE-DPL-II-P149750-with-LDP-final-SECPO-10032016.pdf" target="_blank" rel="noopener">Serbia’s structural and labour reforms <span aria-hidden="true">↗</span></a><span>World Bank · 2016</span></li>
+          <li id="ref-serbia-review"><a href="https://www.worldbank.org/en/country/serbia/publication/serbia-public-finance-review-2025" target="_blank" rel="noopener">Fiscal policy for a high-income Serbia <span aria-hidden="true">↗</span></a><span>World Bank · 2025</span></li>
+          <li id="ref-methods"><a href="https://www.worldhappiness.report/ed/2026/international-evidence-on-happiness-and-social-media/" target="_blank" rel="noopener">How the happiness model works <span aria-hidden="true">↗</span></a><span>World Happiness Report · 2026</span></li>
+          <li id="ref-iran"><a href="https://documents1.worldbank.org/curated/en/099126301062574458/pdf/IDU-184663f7-7fdd-44cd-8e40-eae9b5866789.pdf" target="_blank" rel="noopener">Iran Poverty &amp; Equity Brief <span aria-hidden="true">↗</span></a><span>World Bank</span></li>
+          <li id="ref-ivory"><a href="https://www.idos-research.de/fileadmin/user_upload/pdfs/publikationen/discussion_paper/2025/DP_19.2025.pdf" target="_blank" rel="noopener">Social protection in Côte d’Ivoire <span aria-hidden="true">↗</span></a><span>German Institute of Development and Sustainability · 2025</span></li>
+          <li id="ref-denmark"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A52025SC0904" target="_blank" rel="noopener">Rule of Law Report: Denmark <span aria-hidden="true">↗</span></a><span>European Commission · 2025</span></li>
+          <li id="ref-cochinilla"><a href="https://archivo.radios.ucr.ac.cr/2021/06/interferencia/noticias/costos-de-obras-viales-adjudicadas-por-conavi-a-meco-y-h-solis-tuvieron-incremento-excesivo-senalan-informes-de-fiscalia-y-oij/" target="_blank" rel="noopener">Reporting on the Cochinilla road-contract case <span aria-hidden="true">↗</span></a><span>Radioemisoras UCR · 2021</span></li>
+          <li id="ref-procurement"><a href="https://one.oecd.org/document/DAF/CA/CG/ACS%282024%292/FINAL/en/pdf" target="_blank" rel="noopener">Costa Rica’s procurement reform <span aria-hidden="true">↗</span></a><span>OECD · 2024</span></li>
+        </ol>
+      </section>
+    </div>
+  </main>
+  <footer class="page-footer"><div class="shell footer-inner"><span>The Shape of Happiness</span><span>An independent data story based on the World Happiness Report 2026.</span><a href="#intro">Back to top ↑</a></div></footer>
+  <dialog id="original-dialog" aria-labelledby="original-title">
+    <div class="dialog-head">
+      <h2 id="original-title">Original figure</h2>
+      <div class="dialog-actions">
+        <button id="dialog-zoom" type="button" aria-controls="original-image" hidden>Zoom in</button>
+        <button id="dialog-close" type="button" aria-label="Close original figure" autofocus>×</button>
+      </div>
+    </div>
+    <div class="dialog-image"><img id="original-image" alt=""></div>
+    <div class="dialog-foot"><a id="original-download" download>Download PNG <span aria-hidden="true">↓</span></a></div>
+  </dialog>
+</body>
+</html>
